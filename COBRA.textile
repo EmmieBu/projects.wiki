@@ -1,0 +1,101 @@
+PROCESS.GO:
+
+How It Works:
+
+    When the process command is run, it will call the func1(), func2(), func3(), and func4() functions.
+    This way, you can organize multiple functions outside of main.go and still call them from your Cobra command logic.
+
+Summary:
+
+    Directory Structure: Follow Cobra’s best practices by splitting your logic into separate files, with a simple main.go file and commands defined in the cmd folder.
+    cobra.Command is a Struct: You fill in its fields, and the & symbol means you are creating a pointer to that struct.
+    Calling Multiple Functions: You can define multiple functions outside of main.go and call them inside your Cobra commands via the Run field.
+
+Let me know if this makes sense or if you need any further clarifications!
+
+package cmd
+
+import (
+	"fmt"
+	"github.com/spf13/cobra"
+)
+
+var afPath, nfPath string
+
+// Define the command that will call multiple functions
+var processCmd = &cobra.Command{
+	Use:   "process",
+	Short: "Process af and nf files",
+	Run: func(cmd *cobra.Command, args []string) {
+		func1()
+		func2()
+		func3()
+		func4()
+	},
+}
+
+func init() {
+	rootCmd.AddCommand(processCmd)
+	processCmd.PersistentFlags().StringVarP(&afPath, "af", "a", "", "Path to the input file for af")
+	processCmd.PersistentFlags().StringVarP(&nfPath, "nf", "n", "", "Path to the input file for nf")
+	processCmd.MarkPersistentFlagRequired("af")
+	processCmd.MarkPersistentFlagRequired("nf")
+}
+
+func func1() {
+	fmt.Println("Running function 1")
+}
+
+func func2() {
+	fmt.Println("Running function 2")
+}
+
+func func3() {
+	fmt.Println("Running function 3")
+}
+
+func func4() {
+	fmt.Println("Running function 4")
+}
+
+
+MAIN.GO
+package main
+
+import (
+	"myapp/cmd"
+)
+
+func main() {
+	cmd.Execute()  // Only calls the Execute function from the cmd package
+}
+
+
+
+
+Root.go
+
+
+
+package cmd
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/spf13/cobra"
+)
+
+var rootCmd = &cobra.Command{
+	Use:   "myapp",
+	Short: "A simple CLI application",
+	Long:  `This is a longer description of the CLI application.`,
+}
+
+// Execute is called by main.go to kickstart Cobra
+func Execute() {
+	if err := rootCmd.Execute(); err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
+}
