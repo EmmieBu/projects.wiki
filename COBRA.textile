@@ -1,3 +1,40 @@
+In this setup:
+
+    The --a and --b flags are defined to accept file paths.
+    Both flags are marked as required, ensuring the program only runs when both are provided.
+
+2. Process Files and Write to Specific Directories
+
+Within the execute function, process each file and write the outputs to their respective directories:
+Here:
+
+    The processFile function encapsulates the logic for handling each file, including reading, parsing, and processing.
+    After processing, the results are written to an output.txt file within the specified directory (files/logs/a or files/logs/b).
+
+3. Ensure Output Directories Exist
+
+Before writing the output, verify that the target directories exist, creating them if necessary:
+
+func execute(cmd *cobra.Command, args []string) {
+	processFile(aPath, "files/logs/a")
+	processFile(bPath, "files/logs/b")
+}
+
+func processFile(filePath, outputDir string) {
+	// Implement your file processing logic here
+	// For example, read the file, parse its content, and perform necessary operations
+
+	// After processing, write the result to the specified output directory
+	outputPath := fmt.Sprintf("%s/output.txt", outputDir)
+	err := os.WriteFile(outputPath, []byte("Processed content"), 0644)
+	if err != nil {
+		fmt.Printf("Error writing to %s: %v\n", outputPath, err)
+	}
+}
+
+
+
+
 rootCmd.MarkFlagRequired("a")
 	rootCmd.MarkFlagRequired("b")
 
