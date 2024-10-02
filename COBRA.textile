@@ -1,3 +1,9 @@
+rootCmd.MarkFlagRequired("a")
+	rootCmd.MarkFlagRequired("b")
+
+//require certain flags to be used when running a command
+
+
 PROCESS.GO:
 
 How It Works:
